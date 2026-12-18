@@ -69,7 +69,7 @@ own, and each carries its own release notes — see
 | [`multiplai-research`](plugins/multiplai-research) | Code-driven deep-research pipeline, insight extraction, structured interviewing. |
 | [`multiplai-dev`](plugins/multiplai-dev) | Developer pack: spec-driven builds (buildme), executable plan authoring, refactoring, walkthroughs, e2e tests, cloud ops, skill authoring. |
 | [`multiplai-media`](plugins/multiplai-media) | Transcription, YouTube transcripts, screen-recording demo videos, diagrams, host-browser automation. |
-| [`multiplai-messaging`](plugins/multiplai-messaging) | Messaging pack: read/search/post Slack as yourself, and search/read/draft Gmail (never sends). |
+| [`multiplai-messaging`](plugins/multiplai-messaging) | Messaging pack: read/search/post Slack as yourself, search/read/draft Gmail (never sends), and read Google Calendar (read-only). |
 | [`multiplai-apple`](plugins/multiplai-apple) | Apple development pack: build, test, and drive iOS/macOS projects (swift-build). macOS-only add-on — not part of the default install. |
 
 ## Compatibility matrix
@@ -101,6 +101,7 @@ contract](docs/degradation-contract.md)).
 | | host-browser | 🌉 | Drives the host's real Chrome via the `ab` bridge — **and only if you opt in on the host**: container releases after v0.9.6 refuse it unless `~/.local/state/multiplai/host-browser-enabled` exists on the Mac. On a Mac a local CDP Chrome also works, with no gateway and no flag. |
 | multiplai-messaging | slack | 🔑 | Your Slack `xoxp` user token. Full standalone setup docs in the skill. |
 | | gmail | 🔑 | Gmail OAuth credentials. Full standalone setup docs in the skill. |
+| | gcal | 🔑 | Read-only Google Calendar OAuth credential (`GCAL_*`). Full standalone setup docs in the skill. |
 | | fireflies | 🔑 | Your Fireflies API key (`FIREFLIES_API_KEY`). Stdlib-only, no other setup. |
 | multiplai-pm | job-application, landing-page, pm-jtbd-synthesis, pm-persona-codifier, pm-pr-faq, pm-strategy-memo | ✅ | Personal memory files are optional — skills ask for source material when absent. |
 | | plane | 🔑 | Your Plane API token plus a required project allowlist (`PLANE_*` env vars). Stdlib-only, works on Plane Cloud and self-hosted. |

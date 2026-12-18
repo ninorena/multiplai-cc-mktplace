@@ -1,8 +1,8 @@
 # multiplai-messaging
 
 Messaging skill pack for Claude Code: **read/search/post Slack as yourself,
-search/read/draft Gmail (never sends), and list/pull Fireflies meeting
-transcripts**. Part of the [`multiplai`](../../README.md) marketplace.
+search/read/draft Gmail (never sends), read Google Calendar (read-only), and
+list/pull Fireflies meeting transcripts**. Part of the [`multiplai`](../../README.md) marketplace.
 
 ## Installation
 
@@ -17,6 +17,7 @@ transcripts**. Part of the [`multiplai`](../../README.md) marketplace.
 |-------|--------------|
 | `slack` | Read, search, and post to Slack as the user via their own `xoxp` user token — no bot, sees exactly what the user sees. |
 | `gmail` | Work with the user's Gmail inbox. Exactly three operations: search the inbox, read one inbox message, create a draft. It **never sends**, and cannot see anything outside the inbox (archive/sent/spam/all-mail are unreachable). |
+| `gcal` | Read the user's Google Calendar across every calendar on the account: list calendars, list events, show one event, find free time. **Read-only**: the token carries `calendar.readonly` alone, and the script refuses to run with any other scope. |
 | `fireflies` | List Fireflies.ai meetings (including ones shared with you) and pull full transcripts via the GraphQL API. Read-only, exactly two queries — no uploads/deletes, no MCP. Deliberately transcript-only: the premise is that Fireflies records and Claude Code processes — summaries and action items come from your own prompts over the transcript, not from Fireflies' AI output. |
 
 ## Compatibility
@@ -26,6 +27,8 @@ each skill):
 
 - `slack` — your Slack `xoxp` user token.
 - `gmail` — Gmail OAuth credentials.
+- `gcal` — a read-only Google Calendar OAuth credential (`GCAL_*`). It can
+  reuse the Gmail OAuth client but needs its own refresh token.
 - `fireflies` — your Fireflies API key (`FIREFLIES_API_KEY`, from Fireflies →
   Settings → Developer Settings).
 

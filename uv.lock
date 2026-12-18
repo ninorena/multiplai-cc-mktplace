@@ -11,6 +11,7 @@ resolution-markers = [
 members = [
     "build-pipeline",
     "deepen-scripts",
+    "gcal-scripts",
     "gmail-scripts",
     "multiplai-context-scripts",
     "multiplai-marketplace",
@@ -423,6 +424,25 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/56/90/c419d46bd030fa4ddf7e7ed84fa26e6f2a927f8fe0cf6bc8f7d34c3f7c8f/exa_py-2.22.2.tar.gz", hash = "sha256:2b45e747ef2b0d6cfeb7604f505e8997f789b437012b6aabeac2f3a81c55fc71", size = 81907, upload-time = "2026-09-21T17:39:00.625Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/34/25/b79795fe7b22b8f07aae1980027de89483cd88511f378b006056d2291e18/exa_py-2.22.2-py3-none-any.whl", hash = "sha256:3f757eae1f9460836bb4689ec27a7b233c023cdba0f8cd3f3a0a106531d7f591", size = 111287, upload-time = "2026-09-21T17:38:59.382Z" },
+]
+
+[[package]]
+name = "gcal-scripts"
+version = "0.0.0"
+source = { virtual = "plugins/multiplai-messaging/skills/gcal/scripts" }
+dependencies = [
+    { name = "google-api-python-client" },
+    { name = "google-auth", extra = ["requests"] },
+    { name = "google-auth-oauthlib" },
+    { name = "multiplai-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "google-api-python-client", specifier = ">=2.198.0,<3" },
+    { name = "google-auth", extras = ["requests"], specifier = ">=2.56.3,<3" },
+    { name = "google-auth-oauthlib", specifier = ">=1.4.0,<2" },
+    { name = "multiplai-core", git = "https://github.com/spikelab/multiplai-core?branch=main" },
 ]
 
 [[package]]
