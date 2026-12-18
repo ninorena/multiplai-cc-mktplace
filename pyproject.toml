@@ -37,6 +37,7 @@ members = [
     "plugins/multiplai-dev/skills/review/scripts",
     "plugins/multiplai-dev/skills/skill-creator/scripts",
     "plugins/multiplai-media/skills/screen-demo/scripts",
+    "plugins/multiplai-messaging/skills/gcal/scripts",
     "plugins/multiplai-messaging/skills/gmail/scripts",
     "plugins/multiplai-messaging/skills/slack/scripts",
     "plugins/multiplai-research/skills/deep-research/scripts",

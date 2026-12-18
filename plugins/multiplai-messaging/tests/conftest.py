@@ -15,6 +15,7 @@ import pytest
 
 _PLUGIN_ROOT = Path(__file__).resolve().parent.parent
 _GMAIL = _PLUGIN_ROOT / "skills" / "gmail" / "scripts" / "gmail.py"
+_GCAL = _PLUGIN_ROOT / "skills" / "gcal" / "scripts" / "gcal.py"
 _SLACK = _PLUGIN_ROOT / "skills" / "slack" / "scripts" / "slack_client.py"
 _FIREFLIES = _PLUGIN_ROOT / "skills" / "fireflies" / "scripts" / "fireflies_client.py"
 
@@ -31,6 +32,11 @@ def _load(name: str, path: Path):
 @pytest.fixture(scope="session")
 def gmail():
     return _load("gmail", _GMAIL)
+
+
+@pytest.fixture(scope="session")
+def gcal():
+    return _load("gcal", _GCAL)
 
 
 @pytest.fixture(scope="session")

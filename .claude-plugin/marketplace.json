@@ -138,8 +138,8 @@
     {
       "name": "multiplai-messaging",
       "source": "./plugins/multiplai-messaging",
-      "description": "Messaging skill pack: read/search/post Slack as yourself, search/read/draft Gmail (never sends), and list/pull Fireflies meeting transcripts.",
-      "version": "0.3.2",
+      "description": "Messaging skill pack: read/search/post Slack as yourself, search/read/draft Gmail (never sends), read Google Calendar (read-only), and list/pull Fireflies meeting transcripts.",
+      "version": "0.4.0",
       "author": {
         "name": "Spike",
         "email": "fsm@spikelab.org"
@@ -150,6 +150,7 @@
       "keywords": [
         "slack",
         "gmail",
+        "calendar",
         "messaging",
         "chat",
         "email",

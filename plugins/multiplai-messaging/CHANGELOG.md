@@ -14,9 +14,19 @@ Recorded history starts at **0.1.2**; anything earlier is in `git log` only.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-18
+
 ### Added
 
-- **`get_token.py --readonly`** mints a Gmail credential with `gmail.readonly`
+- **New `gcal` skill: read Google Calendar.** It lists every calendar on the
+  account, lists events across all of them in a date range, shows one event in
+  full (attendees, description, join link), and finds free time. It is
+  read-only: the token carries `calendar.readonly` alone, and the script stops
+  if Google reports any other scope. It needs three new env vars
+  (`GCAL_CLIENT_ID`, `GCAL_CLIENT_SECRET`, `GCAL_REFRESH_TOKEN`), minted once
+  with the skill's `get_token.py`. You can reuse your Gmail OAuth client: turn
+  on the Calendar API in the same Cloud project.
+- **`gmail`'s `get_token.py --readonly`** mints a Gmail credential with `gmail.readonly`
   alone. Search and read work; draft fails, and the token itself cannot send or
   change mail. Without the flag, the script asks for compose and readonly as
   before.
